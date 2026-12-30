@@ -1,0 +1,5 @@
+# delete-session 组合包 patch：向宿主组合插入一行插件。
+# name 从 profile 的 node_modules 解析（dsh plugin add <本目录> 安装）。
+- insert:
+    - id: delete-session
+      name: delete-session

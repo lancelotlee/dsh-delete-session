@@ -1,0 +1,65 @@
+{
+  "name": "delete-session",
+  "version": "1.0.0",
+  "description": "查看已归档会话（按工作区分类）并永久删除已归档会话的 DSH 插件。View archived DSH sessions grouped by workspace, preview messages, export or import session logs, unarchive, or delete archived sessions permanently.",
+  "license": "MIT",
+  "author": "sorlin (https://github.com/lancelotlee)",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lancelotlee/dsh-delete-session.git"
+  },
+  "homepage": "https://github.com/lancelotlee/dsh-delete-session#readme",
+  "bugs": {
+    "url": "https://github.com/lancelotlee/dsh-delete-session/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "session",
+    "archive"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locate": "./locate.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "locate.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/icon-180.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-session-format": ">=0.3.0-rc.2 || >=0.4.0-alpha.1",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.2 || >=0.4.0-alpha.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    },
+    "manifestVersion": 1
+  }
+}

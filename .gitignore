@@ -1,0 +1,5 @@
+.verification/
+node_modules/
+AGENTS.md
+pnpm-lock.yaml
+*.tgz
